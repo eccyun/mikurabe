@@ -1,0 +1,11 @@
+diff --git a/removed.rs b/removed.rs
+deleted file mode 100644
+index abc1234..0000000
+--- a/removed.rs
++++ /dev/null
+@@ -1,5 +0,0 @@
+-fn deprecated() {
+-    println!("going away");
+-}
+-
+-// end
