@@ -2,6 +2,10 @@
 name = "mikurabe"
 version = "0.1.0"
 edition = "2024"
+description = "Terminal-based git diff viewer for file-by-file code review"
+license = "MIT"
+repository = "https://github.com/eccyun/mikurabe"
+authors = ["tajima.ryo"]
 
 [dependencies]
 ratatui = "0.29"
