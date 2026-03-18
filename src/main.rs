@@ -106,15 +106,12 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
                         // row relative to diff area (subtract 1 for top status bar)
                         if mouse.row > 0 && mouse.row < terminal.size()?.height - 1 {
                             let diff_row = (mouse.row - 1) as usize;
-                            match app.element_at_row(diff_row) {
-                                app::ClickTarget::FileHeader(idx) => {
-                                    if app.is_viewed(idx) {
-                                        app.toggle_viewed(idx); // expand
-                                    } else {
-                                        app.jump_to_file(idx);
-                                    }
+                            if let app::ClickTarget::FileHeader(idx) = app.element_at_row(diff_row) {
+                                if app.is_viewed(idx) {
+                                    app.toggle_viewed(idx); // expand
+                                } else {
+                                    app.jump_to_file(idx);
                                 }
-                                _ => {}
                             }
                         }
                     }

@@ -45,16 +45,14 @@ pub fn parse_diff(input: &str) -> Vec<FileDiff> {
             } else if line.starts_with("Binary files") {
                 kind = FileChangeKind::Binary;
             } else if line.starts_with("--- ") {
-                if line != "--- /dev/null" {
-                    if let Some(path) = line.strip_prefix("--- a/") {
+                if line != "--- /dev/null"
+                    && let Some(path) = line.strip_prefix("--- a/") {
                         old_path = Some(path.to_string());
-                    }
                 }
             } else if line.starts_with("+++ ") {
-                if line != "+++ /dev/null" {
-                    if let Some(path) = line.strip_prefix("+++ b/") {
+                if line != "+++ /dev/null"
+                    && let Some(path) = line.strip_prefix("+++ b/") {
                         new_path = path.to_string();
-                    }
                 }
             } else if line.starts_with("@@ ") {
                 let hunk = parse_hunk(&lines, &mut i);

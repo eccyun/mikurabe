@@ -11,6 +11,12 @@ pub struct Highlighter {
     theme_set: ThemeSet,
 }
 
+impl Default for Highlighter {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl Highlighter {
     pub fn new() -> Self {
         Self {
