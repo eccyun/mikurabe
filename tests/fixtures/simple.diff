@@ -1,0 +1,21 @@
+diff --git a/src/main.rs b/src/main.rs
+index abc1234..def5678 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -1,5 +1,6 @@
+ use std::io;
+-use old_mod::parse;
++use new_mod::parse;
++use new_mod::format;
+
+ fn main() {
+     println!("hello");
+diff --git a/src/lib.rs b/src/lib.rs
+new file mode 100644
+index 0000000..abc1234
+--- /dev/null
++++ b/src/lib.rs
+@@ -0,0 +1,3 @@
++pub fn add(a: i32, b: i32) -> i32 {
++    a + b
++}

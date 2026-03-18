@@ -1,3 +1,4 @@
+mod git;
 mod types;
 
 fn main() {
