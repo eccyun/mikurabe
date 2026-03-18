@@ -102,6 +102,22 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
                 match mouse.kind {
                     MouseEventKind::ScrollUp => app.scroll_up(3),
                     MouseEventKind::ScrollDown => app.scroll_down(3),
+                    MouseEventKind::Down(crossterm::event::MouseButton::Left) => {
+                        // row relative to diff area (subtract 1 for top status bar)
+                        if mouse.row > 0 && mouse.row < terminal.size()?.height - 1 {
+                            let diff_row = (mouse.row - 1) as usize;
+                            match app.element_at_row(diff_row) {
+                                app::ClickTarget::FileHeader(idx) => {
+                                    if app.is_viewed(idx) {
+                                        app.toggle_viewed(idx); // expand
+                                    } else {
+                                        app.jump_to_file(idx);
+                                    }
+                                }
+                                _ => {}
+                            }
+                        }
+                    }
                     _ => {}
                 }
             }

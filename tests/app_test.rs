@@ -1,4 +1,4 @@
-use mikurabe::app::App;
+use mikurabe::app::{App, ClickTarget};
 use mikurabe::types::*;
 
 fn make_test_files() -> Vec<FileDiff> {
@@ -129,4 +129,38 @@ fn test_file_map_navigation() {
     assert_eq!(app.file_map_selected(), 1);
     app.file_map_up();
     assert_eq!(app.file_map_selected(), 0);
+}
+
+#[test]
+fn test_element_at_row_file_header() {
+    let app = App::new(make_test_files(), "feature".to_string(), "master".to_string());
+    // Row 0 = file 0 header
+    assert_eq!(app.element_at_row(0), ClickTarget::FileHeader(0));
+    // Row 8 = file 1 header (file 0: 1 header + 1 hunk header + 6 lines = 8)
+    assert_eq!(app.element_at_row(8), ClickTarget::FileHeader(1));
+}
+
+#[test]
+fn test_element_at_row_diff_content() {
+    let app = App::new(make_test_files(), "feature".to_string(), "master".to_string());
+    // Row 1 = hunk header of file 0 -> DiffContent
+    assert_eq!(app.element_at_row(1), ClickTarget::DiffContent(0));
+    // Row 5 = diff line in file 0 -> DiffContent
+    assert_eq!(app.element_at_row(5), ClickTarget::DiffContent(0));
+}
+
+#[test]
+fn test_element_at_row_past_end() {
+    let app = App::new(make_test_files(), "feature".to_string(), "master".to_string());
+    assert_eq!(app.element_at_row(100), ClickTarget::None);
+}
+
+#[test]
+fn test_element_at_row_collapsed_file() {
+    let mut app = App::new(make_test_files(), "feature".to_string(), "master".to_string());
+    app.toggle_viewed(0);
+    // File 0 is now 1 line (collapsed), so row 0 = file 0 header
+    assert_eq!(app.element_at_row(0), ClickTarget::FileHeader(0));
+    // Row 1 = file 1 header
+    assert_eq!(app.element_at_row(1), ClickTarget::FileHeader(1));
 }

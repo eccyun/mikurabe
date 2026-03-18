@@ -1,6 +1,13 @@
 use std::collections::HashSet;
 use crate::types::*;
 
+#[derive(Debug, PartialEq)]
+pub enum ClickTarget {
+    FileHeader(usize),
+    DiffContent(usize),
+    None,
+}
+
 pub struct App {
     files: Vec<FileDiff>,
     scroll_offset: usize,
@@ -130,5 +137,25 @@ impl App {
         let idx = self.file_map_selected;
         self.file_map_open = false;
         self.jump_to_file(idx);
+    }
+
+    /// Given a click row (relative to diff area top), return what was clicked.
+    pub fn element_at_row(&self, row: usize) -> ClickTarget {
+        let absolute_row = self.scroll_offset + row;
+        let mut accumulated = 0;
+
+        for (idx, _file) in self.files.iter().enumerate() {
+            let lines = self.rendered_lines_for_file(idx);
+            if absolute_row < accumulated + lines {
+                if absolute_row == accumulated {
+                    // Clicked on file header (or collapsed row)
+                    return ClickTarget::FileHeader(idx);
+                }
+                return ClickTarget::DiffContent(idx);
+            }
+            accumulated += lines;
+        }
+
+        ClickTarget::None
     }
 }
